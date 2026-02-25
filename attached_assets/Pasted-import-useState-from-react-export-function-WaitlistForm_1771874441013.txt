@@ -1,0 +1,95 @@
+import { useState } from "react";
+
+export function WaitlistForm() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setSuccess(false);
+
+    const cleaned = email.trim().toLowerCase();
+    if (!cleaned) {
+      setError("Please enter an email.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleaned }),
+      });
+
+      const json = await res.json().catch(() => ({}));
+
+      if (res.status === 409) {
+        setError("You’re already on the list ✅");
+        return;
+      }
+
+      if (!res.ok) {
+        setError(json?.message || "Something went wrong. Try again.");
+        return;
+      }
+
+      setSuccess(true);
+      setEmail("");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} style={{ display: "grid", gap: 10, maxWidth: 420 }}>
+      <input
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@email.com"
+        type="email"
+        autoComplete="email"
+        style={{
+          padding: "12px 14px",
+          borderRadius: 10,
+          border: "1px solid #d0d0d0",
+          outline: "none",
+        }}
+      />
+
+      <button
+        type="submit"
+        disabled={loading || !email.trim()}
+        style={{
+          padding: "12px 14px",
+          borderRadius: 10,
+          border: "1px solid #d0d0d0",
+          cursor: loading ? "wait" : "pointer",
+          opacity: loading ? 0.75 : 1,
+          transform: success ? "scale(1.02)" : "scale(1)",
+          transition: "transform 160ms ease, opacity 160ms ease",
+          fontWeight: 600,
+        }}
+      >
+        {loading ? "Joining..." : success ? "✅ Added!" : "Join Early Access"}
+      </button>
+
+      {success && (
+        <div style={{ fontSize: 14, opacity: 0.85 }}>
+          ✅ You’re on the list. We’ll reach out soon.
+        </div>
+      )}
+
+      {error && (
+        <div style={{ fontSize: 14 }}>
+          {error}
+        </div>
+      )}
+    </form>
+  );
+}

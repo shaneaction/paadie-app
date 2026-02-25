@@ -1,0 +1,169 @@
+Acceptance of Terms
+
+By accessing or using PAADIE (“Platform”), you agree to be bound by these Terms of Service.
+
+If you do not agree, do not use the Platform.
+
+2. Nature of the Platform
+
+PAADIE is a structured money coordination platform.
+
+PAADIE:
+
+Is NOT a bank
+
+Is NOT a lender
+
+Does NOT guarantee profits
+
+Does NOT insure funds
+
+Does NOT provide financial advice
+
+PAADIE provides infrastructure for members to participate in structured savings pools under predefined coordination rules.
+
+3. Member Eligibility
+
+To use PAADIE, you must:
+
+Be 18 years or older
+
+Provide accurate identity information
+
+Agree to verification processes
+
+Not be prohibited from financial participation in your jurisdiction
+
+PAADIE reserves the right to deny or suspend accounts.
+
+4. Structured Pools
+
+Each pool includes:
+
+Fixed number of members (e.g., 5 or 7)
+
+Defined contribution amount
+
+Defined payout schedule
+
+Defined order structure
+
+Members agree to fulfill contribution obligations according to pool terms.
+
+5. Contribution Obligations
+
+Members must submit required payments on schedule.
+
+Failure to contribute may result in:
+
+Removal from pool
+
+Forfeiture of position
+
+Reduction in Reliability Score
+
+Account suspension
+
+Collection action where applicable
+
+6. Reliability Score
+
+PAADIE maintains a Reliability Score based on:
+
+On-time payments
+
+Completed pool participation
+
+Behavioral history
+
+Account standing
+
+The score may impact:
+
+Eligibility for future pools
+
+Pool position
+
+Access to higher tiers
+
+PAADIE reserves full discretion over scoring logic.
+
+7. Defaults & Recovery
+
+If a member defaults:
+
+PAADIE may attempt automated recovery
+
+PAADIE may engage third-party collection services
+
+Legal action may be pursued where permitted by law
+
+User data may be used to recover unpaid balances
+
+Participation constitutes consent to recovery processes in accordance with applicable credit and debt collection laws.
+
+8. Risk Disclosure
+
+Participation involves risk.
+
+Members understand:
+
+Other members may default
+
+Timing of payouts may be affected
+
+Platform disruptions may occur
+
+PAADIE does not guarantee uninterrupted service.
+
+9. Dispute Resolution
+
+Disputes must first be submitted to:
+
+support@paadie.com
+
+If unresolved, disputes shall be resolved through:
+
+Binding arbitration
+
+Or small claims court (if eligible)
+
+Users waive class-action participation.
+
+10. Account Termination
+
+PAADIE may suspend or terminate accounts for:
+
+Fraud
+
+Abuse
+
+Non-payment
+
+Misrepresentation
+
+Policy violation
+
+11. Limitation of Liability
+
+PAADIE is not liable for:
+
+Indirect damages
+
+Loss of opportunity
+
+Pool member misconduct
+
+External banking failures
+
+Maximum liability shall not exceed total fees paid to PAADIE in the preceding 12 months.
+
+12. Governing Law
+
+These Terms are governed by the laws of:
+
+State of Connecticut, United States.
+
+13. Amendments
+
+PAADIE may update these Terms at any time. Continued use constitutes acceptance of revisions.

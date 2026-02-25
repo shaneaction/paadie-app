@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { supabase } from "../lib/supabase";
+
+export default function AuthPage() {
+  const [mode, setMode] = useState<"login" | "signup">("signup");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg(null);
+    setLoading(true);
+
+    try {
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+
+        // If email confirmations are ON, session may be null until verified
+        const user = data.user;
+        if (user) {
+          const { error: profileErr } = await supabase
+            .from("profiles")
+            .insert({
+              id: user.id,
+              username: username.trim() || null,
+              reliability_score: 100,
+              tier: 1,
+              is_banned: false,
+            });
+
+          if (profileErr) throw profileErr;
+        }
+
+        setMsg(
+          "Signup successful. If email verification is enabled, check your inbox."
+        );
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (error) throw error;
+        setMsg("Logged in.");
+      }
+    } catch (err: any) {
+      setMsg(err?.message ?? "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div style={{ maxWidth: 420, margin: "60px auto", padding: 16 }}>
+      <h1 style={{ marginBottom: 6 }}>{mode === "signup" ? "Create account" : "Log in"}</h1>
+      <p style={{ opacity: 0.75, marginTop: 0 }}>
+        {mode === "signup"
+          ? "Join PAADIE to coordinate weekly pools."
+          : "Welcome back."}
+      </p>
+
+      <form onSubmit={onSubmit} style={{ display: "grid", gap: 10 }}>
+        {mode === "signup" && (
+          <input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Username (optional for now)"
+            autoComplete="username"
+          />
+        )}
+
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email"
+          type="email"
+          autoComplete="email"
+          required
+        />
+
+        <input
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+          type="password"
+          autoComplete={mode === "signup" ? "new-password" : "current-password"}
+          required
+        />
+
+        <button disabled={loading} type="submit">
+          {loading ? "Please wait..." : mode === "signup" ? "Sign up" : "Log in"}
+        </button>
+      </form>
+
+      {msg && <div style={{ marginTop: 12, opacity: 0.9 }}>{msg}</div>}
+
+      <div style={{ marginTop: 18, opacity: 0.8 }}>
+        {mode === "signup" ? (
+          <>
+            Already have an account?{" "}
+            <button onClick={() => setMode("login")} type="button">
+              Log in
+            </button>
+          </>
+        ) : (
+          <>
+            New here?{" "}
+            <button onClick={() => setMode("signup")} type="button">
+              Create account
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

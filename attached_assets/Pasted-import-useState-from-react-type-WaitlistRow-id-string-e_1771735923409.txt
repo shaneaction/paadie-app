@@ -1,0 +1,146 @@
+import { useState } from "react";
+
+type WaitlistRow = {
+  id: string;
+  email: string;
+  status: string;
+  created_at: string;
+};
+
+export default function AdminWaitlist() {
+  const [secret, setSecret] = useState("");
+  const [rows, setRows] = useState<WaitlistRow[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>("");
+
+  async function loadWaitlist() {
+    setError("");
+    setLoading(true);
+    setRows([]);
+
+    try {
+      const res = await fetch("/api/admin/waitlist", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${secret}`,
+        },
+      });
+
+      if (res.status === 401) {
+        setError("Unauthorized. Wrong ADMIN_SECRET.");
+        return;
+      }
+
+      if (!res.ok) {
+        const text = await res.text();
+        setError(`Server error: ${res.status} ${text}`);
+        return;
+      }
+
+      const json = await res.json();
+      setRows(json.data || []);
+    } catch (e: any) {
+      setError(e?.message || "Network error");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div style={{ maxWidth: 900, margin: "40px auto", padding: 16 }}>
+      <h1 style={{ marginBottom: 8 }}>Admin • Waitlist</h1>
+      <p style={{ marginTop: 0, opacity: 0.8 }}>
+        Enter your admin secret to view the waitlist.
+      </p>
+
+      <div style={{ display: "flex", gap: 8, margin: "16px 0" }}>
+        <input
+          type="password"
+          value={secret}
+          onChange={(e) => setSecret(e.target.value)}
+          placeholder="ADMIN_SECRET"
+          style={{
+            flex: 1,
+            padding: "10px 12px",
+            borderRadius: 8,
+            border: "1px solid #ccc",
+          }}
+        />
+        <button
+          onClick={loadWaitlist}
+          disabled={!secret || loading}
+          style={{
+            padding: "10px 14px",
+            borderRadius: 8,
+            border: "1px solid #ccc",
+            cursor: !secret || loading ? "not-allowed" : "pointer",
+          }}
+        >
+          {loading ? "Loading..." : "Load"}
+        </button>
+      </div>
+
+      {error && (
+        <div
+          style={{
+            background: "#ffecec",
+            border: "1px solid #ffb4b4",
+            padding: 12,
+            borderRadius: 8,
+            marginBottom: 12,
+          }}
+        >
+          {error}
+        </div>
+      )}
+
+      <div
+        style={{
+          border: "1px solid #eee",
+          borderRadius: 10,
+          overflow: "hidden",
+        }}
+      >
+        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <thead style={{ background: "#fafafa" }}>
+            <tr>
+              <th style={th}>Email</th>
+              <th style={th}>Status</th>
+              <th style={th}>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td style={td} colSpan={3}>
+                  {loading ? "Loading..." : "No data loaded yet."}
+                </td>
+              </tr>
+            ) : (
+              rows.map((r) => (
+                <tr key={r.id}>
+                  <td style={td}>{r.email}</td>
+                  <td style={td}>{r.status}</td>
+                  <td style={td}>{new Date(r.created_at).toLocaleString()}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const th: React.CSSProperties = {
+  textAlign: "left",
+  padding: "12px 12px",
+  fontSize: 14,
+  borderBottom: "1px solid #eee",
+};
+
+const td: React.CSSProperties = {
+  padding: "12px 12px",
+  borderBottom: "1px solid #f2f2f2",
+  fontSize: 14,
+};

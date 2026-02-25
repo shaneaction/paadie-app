@@ -1,0 +1,103 @@
+PartWay – Money Coordination Made Reliable
+PartWay is a structured financial coordination platform that allows users to join automated savings pools with scheduled payouts and built-in accountability.
+The system is designed to build trust over time. Users begin with a reliability score of 100 and earn higher access privileges by completing pools successfully and making on-time payments.
+Core Concept
+Users join default savings pools (5-member and 7-member pools). Each member contributes a fixed weekly amount. Once all contributions for a cycle clear settlement, payouts are released at a fixed scheduled time (example: Friday 6:00 PM EST).
+PartWay charges a transparent flat payout processing fee (example: $2), applied only when payout succeeds.
+
+Key Features
+1. Default Pools (Phase 1)
+* 3 five-member pools
+* 2 seven-member pools
+* Users must join these first
+* Pool creation is locked initially
+* Payout order is based on join order (first confirmed payment)
+Auto-scaling default pools: if all default pools are full or in progress, the system automatically creates additional default pools (same 5-member and 7-member templates) so new users can join immediately without waiting.
+How the “auto-create default pools” rule should work (clear logic)
+This is the logic you’re adding (so Replit AI understands it):
+* Maintain a target inventory like:
+    * Always keep at least 3 open 5-member pools and 2 open 7-member pools
+* “Open” means:
+    * status = pending
+    * current_members < max_members
+    * join_deadline not passed
+* When inventory falls below target (because pools fill/activate), auto-create more pools.
+This prevents users seeing “no pools available.”
+
+2. Reliability Score System
+Users start at 100 points.
+Score increases:
+* +1 for on-time payments
+* +5 for completing a pool
+Score decreases:
+* -8 for grace payments
+* -10 for late payments
+* -35 for default (account frozen)
+Pool creation unlock requires:
+* 1 completed pool
+* Reliability score ≥ 110
+* No active defaults
+* Not frozen
+
+3. Tier System
+Starter (0–109)
+* Join max 2 pools
+* Cannot create pools
+Soaring (110–119)
+* Create 1 custom pool
+* Join up to 4 pools
+Super (120+)
+* Create up to 2 custom pools
+* Join max 2 pools per week
+* No payout offset rule applied
+
+4. Anti-Stacking Payout Protection
+To reduce risk, users who join multiple pools within the same week have their payout position shifted backward (offset rule):
+* 1st pool → no offset
+* 2nd pool → +2 payout position shift
+* 3rd pool → +4 shift
+This applies to Starter and Soaring tiers. Super tier users are capped at 2 joins per week instead.
+This prevents users from stacking early payouts across multiple pools.
+
+5. Scheduled Payout System
+Payouts:
+* Released only after all contributions clear
+* 48-hour settlement buffer enforced
+* Released at fixed weekly time (example: Friday 6 PM EST)
+Status indicators:
+* Collecting Contributions
+* Settlement Processing
+* Scheduled for Release
+* Paid
+
+6. Bank & Payment Infrastructure
+Frontend: Replit (React/Vite)
+Backend: Supabase
+* PostgreSQL database
+* RLS security policies
+* Edge Functions
+* Reliability tracking
+* Pool lifecycle engine
+Bank linking: Plaid
+ACH transfers: Dwolla
+* Pull contributions
+* Push payouts
+* Webhook updates payment status
+PartWay does not hold funds. It coordinates automated ACH transfers between members.
+
+7. Risk Controls
+* First payment required to secure pool spot
+* Settlement buffer before payout
+* Default freezes account
+* Pool converts to platform-admin control if creator defaults
+* Transparent processing fee
+* No payout stacking
+* Reliability-based progression
+
+8. Waitlist Strategy
+Public early access waitlist. Controlled invite rollout. Optional referral prioritization. Professional, financial-tool branding.
+
+Brand Positioning
+PartWay is a financial tool, not a social money app.
+Tagline: Money coordination made reliable.
+Tone: Structured. Professional. Transparent.
